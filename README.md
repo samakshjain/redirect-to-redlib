@@ -8,7 +8,7 @@ This repository contains two builds of the same extension:
 | Browser | Build | Location | Install |
 | --- | --- | --- | --- |
 | Firefox | Manifest V2 — `webRequest` + `webRequestBlocking` | `firefox/` | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/redirect-reddit-to-redlib/) |
-| Chrome | Manifest V3 — `declarativeNetRequest` | `chrome/` | [Chrome Web Store](https://chrome.google.com/webstore) (link coming soon) |
+| Chrome | Manifest V3 — `declarativeNetRequest` | `chrome/` | [Chrome Web Store](https://chromewebstore.google.com/detail/oaodggbbkclinmccdijbeighbdebdiec?utm_source=item-share-cb) |
 
 ## Features
 
@@ -36,8 +36,7 @@ Add-on**, and select `firefox/manifest.json`. See [firefox/README.md](firefox/RE
 
 ### Chrome
 
-Install from the [Chrome Web Store](https://chrome.google.com/webstore) (link
-coming soon).
+Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/oaodggbbkclinmccdijbeighbdebdiec?utm_source=item-share-cb).
 
 Manual: open `chrome://extensions/`, enable **Developer mode**, click **Load
 unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/README.md).
