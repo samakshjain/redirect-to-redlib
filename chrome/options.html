@@ -178,6 +178,387 @@
         .validation-error.show {
             display: block;
         }
+
+        .picker {
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .picker-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 12px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+        }
+
+        .picker-button:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 1px;
+        }
+
+        .picker-value {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .instance-url {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-color);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .instance-details {
+            font-size: 12px;
+            color: var(--hint-color);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .chevron {
+            color: var(--hint-color);
+            font-size: 12px;
+        }
+
+        .picker-panel {
+            position: absolute;
+            z-index: 20;
+            left: 0;
+            right: 0;
+            margin-top: 4px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .picker-meta {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+            color: var(--hint-color);
+        }
+
+        .picker-list {
+            list-style: none;
+            margin: 0;
+            padding: 4px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .picker-group {
+            padding: 8px 12px 4px;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--hint-color);
+        }
+
+        .picker-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .picker-option:hover,
+        .picker-option:focus {
+            background: #f2f7ff;
+            outline: none;
+        }
+
+        .picker-option.selected {
+            background: #eaf2ff;
+        }
+
+        .picker-option .option-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .picker-empty {
+            padding: 12px;
+            font-size: 13px;
+            color: var(--hint-color);
+        }
+
+        .picker-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding: 6px 8px;
+            border-top: 1px solid #eee;
+        }
+
+        .picker-footer button {
+            padding: 6px 10px;
+            background: #f0f0f0;
+            color: #333;
+            font-size: 12px;
+        }
+
+        .picker-alert {
+            margin-top: 6px;
+            padding: 6px 8px;
+            border: 1px solid #f0e0a8;
+            border-radius: 4px;
+            background: #fff8e5;
+            color: #8a6d3b;
+            font-size: 12px;
+        }
+
+        .remove-custom {
+            padding: 4px 6px;
+            border: none;
+            border-radius: 4px;
+            background: none;
+            color: var(--hint-color);
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .remove-custom:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .note {
+            margin-top: 8px;
+            font-size: 12px;
+            font-style: italic;
+            color: var(--hint-color);
+        }
+
+        .mode-group {
+            margin: 0 0 16px;
+            padding: 0;
+            border: 0;
+        }
+
+        .instance-choice {
+            margin-bottom: 12px;
+            padding: 12px;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            background: #fcfcfc;
+        }
+
+        .choice-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .choice-head input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .choice-head label {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .choice-body {
+            margin-top: 10px;
+            padding-left: 24px;
+        }
+
+        .info-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .info {
+            width: 16px;
+            height: 16px;
+            padding: 0;
+            border: 1px solid #bbb;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--hint-color);
+            font-size: 11px;
+            font-style: italic;
+            font-weight: 600;
+            line-height: 14px;
+            text-align: center;
+            cursor: help;
+        }
+
+        .info-tip {
+            display: none;
+            position: absolute;
+            z-index: 30;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: #333;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .info:hover + .info-tip,
+        .info:focus + .info-tip {
+            display: block;
+        }
+
+        .is-disabled {
+            opacity: 0.55;
+        }
+
+        .is-disabled .picker-button,
+        .is-disabled input {
+            cursor: not-allowed;
+        }
+
+        .choice-body.is-disabled input {
+            background: #f5f5f5;
+        }
+
+        .saved-custom {
+            margin-top: 8px;
+        }
+
+        .saved-custom-title {
+            margin-bottom: 4px;
+            font-size: 12px;
+            color: var(--hint-color);
+        }
+
+        .saved-custom-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 4px;
+            padding: 4px 4px 4px 8px;
+            border: 1px solid #e3e3e3;
+            border-radius: 4px;
+        }
+
+        .saved-custom-row .pick-custom {
+            flex: 1;
+            min-width: 0;
+            padding: 2px 0;
+            border: 0;
+            background: none;
+            color: var(--text-color);
+            font: inherit;
+            font-size: 13px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .saved-custom-row .pick-custom:hover {
+            color: var(--primary-color);
+            background: none;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .probe {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            width: 13px;
+            height: 14px;
+            flex: 0 0 auto;
+        }
+
+        .probe .bar {
+            width: 3px;
+            border-radius: 1px;
+            background: #d5d5d5;
+        }
+
+        .probe .bar:nth-child(1) {
+            height: 6px;
+        }
+
+        .probe .bar:nth-child(2) {
+            height: 10px;
+        }
+
+        .probe .bar:nth-child(3) {
+            height: 14px;
+        }
+
+        .probe.checking .bar {
+            animation: probe-pulse 1s ease-in-out infinite;
+        }
+
+        .probe.checking .bar:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .probe.checking .bar:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .probe.ok .bar {
+            background: var(--success-color);
+        }
+
+        .probe.ok[data-tier="1"] .bar:nth-child(2),
+        .probe.ok[data-tier="1"] .bar:nth-child(3) {
+            background: #bfe3c8;
+        }
+
+        .probe.ok[data-tier="2"] .bar:nth-child(3) {
+            background: #bfe3c8;
+        }
+
+        .probe.fail .bar {
+            background: #cfcfcf;
+        }
+
+        @keyframes probe-pulse {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 1; }
+        }
     </style>
 </head>
 
@@ -196,22 +577,63 @@
             <span>Enable automatic redirects</span>
         </label>
 
-        <label>
-            Base Redlib URL
-            <input id="baseUrl" type="text" placeholder="https://safereddit.com">
-            <div class="hint">The Redlib instance to redirect to. Must be a valid URL starting with https://</div>
-            <div class="validation-error" id="urlError">Please enter a valid HTTPS URL</div>
-        </label>
+        <fieldset class="mode-group">
+            <legend class="sr-only">Instance source</legend>
+
+            <div class="instance-choice">
+                <div class="choice-head">
+                    <input type="radio" name="instanceMode" id="modeListed" value="listed" checked>
+                    <label for="modeListed">Use public instances</label>
+                    <span class="info-wrap">
+                        <button type="button" class="info" aria-label="About the public instance list"
+                                aria-describedby="instancesSourceTip">i</button>
+                        <span class="info-tip" id="instancesSourceTip" role="tooltip">
+                            The list is fetched from the redlib-org/redlib-instances repository on GitHub.
+                        </span>
+                    </span>
+                </div>
+                <div class="choice-body" id="listedBody">
+                    <div class="picker" id="instancePicker">
+                        <button type="button" class="picker-button" id="instanceButton"
+                                aria-haspopup="listbox" aria-expanded="false" aria-label="Public instance">
+                            <span class="picker-value">
+                                <span class="instance-url" id="currentUrl">https://safereddit.com</span>
+                                <span class="instance-details" id="currentDetails">Loading…</span>
+                            </span>
+                            <span class="chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="picker-panel" id="instancePanel" hidden>
+                            <div class="picker-meta" id="instanceMeta">Loading instances…</div>
+                            <ul class="picker-list" id="instanceList" role="listbox" aria-label="Public instances"></ul>
+                            <div class="picker-footer">
+                                <button type="button" id="instanceRefresh">Refresh list</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="picker-alert" id="instanceAlert" hidden></div>
+                    <div class="note">Community-run instances — some may be offline. Bars show whether the instance responded, not whether it's fully working.</div>
+                </div>
+            </div>
+
+            <div class="instance-choice">
+                <div class="choice-head">
+                    <input type="radio" name="instanceMode" id="modeCustom" value="custom">
+                    <label for="modeCustom">Use a custom URL</label>
+                </div>
+                <div class="choice-body is-disabled" id="customField">
+                    <input id="customUrl" type="text" placeholder="https://your-instance.example"
+                           aria-label="Custom instance URL" spellcheck="false" autocomplete="off" disabled>
+                    <div class="hint">Use this for instances that aren't in the list. It is saved for next time.</div>
+                    <div class="validation-error" id="urlError">Please enter a valid HTTPS URL</div>
+                    <div class="saved-custom" id="savedCustom" hidden></div>
+                </div>
+            </div>
+        </fieldset>
 
         <div class="info-box">
             <strong>Redirect mode: path preserve</strong>
             The Chrome build replaces reddit.com with your Redlib instance and keeps the rest of the URL
             intact, so <code>reddit.com/r/firefox</code> becomes <code>safereddit.com/r/firefox</code>.
-        </div>
-
-        <div class="info-box">
-            <strong>What this extension does:</strong>
-            When you visit any Reddit link, it will automatically redirect you to your chosen Redlib instance. This provides a privacy-friendly alternative Reddit frontend.
         </div>
 
         <div class="buttons">
@@ -220,6 +642,7 @@
         </div>
     </main>
 
+    <script src="instances.js"></script>
     <script src="options.js"></script>
 </body>
 

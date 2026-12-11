@@ -14,7 +14,17 @@ This repository contains two builds of the same extension:
 
 - **Automatic redirection** — Works on `reddit.com`, all Reddit subdomains
   (`www.reddit.com`, `old.reddit.com`, …), and `redd.it` short links
-- **Customizable instance** — Choose any Redlib instance from the options page
+- **Instance picker** — Browse public instances from the
+  [redlib-instances](https://github.com/redlib-org/redlib-instances) list, with
+  country, version, Cloudflare and description details
+- **Explicit instance source** — Choose “Use a listed instance” or “Use my custom
+  URL”. Browsing the list never overwrites your custom URL
+- **Saved custom instances** — Add any HTTPS instance URL; it is remembered for
+  next time and can be re-selected from a list
+- **Reachability bars** — Opening the picker checks whether each instance
+  responds (green) or not (gray)
+- **Automatic fallback** — If the list can't be loaded, your saved instance
+  stays in use
 - **Path preserve** — Keeps the Reddit URL structure, so
   `reddit.com/r/firefox` becomes `safereddit.com/r/firefox` (recommended, and the
   only mode available in the Chrome build)
@@ -23,7 +33,10 @@ This repository contains two builds of the same extension:
 - **Enable/disable toggle** — Turn redirects off without uninstalling
 - **No tracking, no remote code** — Settings live in local extension storage
 
-**Default Redlib instance:** https://safereddit.com
+**Instance list source:** the picker loads `instances.json` and `instances.txt`
+from the [redlib-org/redlib-instances](https://github.com/redlib-org/redlib-instances)
+repository. Only clearnet HTTPS instances are shown; onion and I2P entries are
+skipped.
 
 ## Installation
 
@@ -47,7 +60,9 @@ unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/READM
 ## Usage
 
 1. Install the extension
-2. (Optional) Open the options page to configure your preferred Redlib instance
+2. (Optional) Open the options page and choose “Use a listed instance”, or
+   switch to “Use my custom URL” and enter your own instance. Saved custom
+   instances are kept for later
 3. Visit any Reddit link — you'll be redirected automatically
 
 ## Repository layout
@@ -57,6 +72,7 @@ unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/READM
 ├── firefox/                 # Firefox (Manifest V2) package — upload this to AMO
 │   ├── manifest.json
 │   ├── background.js
+│   ├── instances.js
 │   ├── options.html
 │   ├── options.js
 │   ├── icons/
@@ -64,6 +80,7 @@ unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/READM
 ├── chrome/                  # Chrome (Manifest V3) package — upload this to CWS
 │   ├── manifest.json
 │   ├── background.js
+│   ├── instances.js
 │   ├── options.html
 │   ├── options.js
 │   ├── icons/
@@ -99,9 +116,14 @@ new release to either store.
 
 ## Privacy
 
-This extension respects your privacy. It only stores your preferences locally in
-your browser and does not communicate with any external servers except for the
-redirects you initiate. It collects no analytics and loads no remote code.
+This extension respects your privacy. It stores your preferences locally in your
+browser and does not collect analytics or load remote code.
+
+To populate the instance picker, the extension downloads the public list from the
+[redlib-instances](https://github.com/redlib-org/redlib-instances) repository on
+GitHub. When you open the picker, it also contacts the listed instances directly
+to check whether they respond; those requests contain no personal data. If you
+never open the picker, no instance probing happens.
 
 ## Links
 
