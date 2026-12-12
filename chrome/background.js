@@ -112,7 +112,3 @@ chrome.storage.onChanged.addListener((changes, area) => {
     scheduleRuleUpdate("settings changed");
   }
 });
-
-chrome.action.onClicked.addListener(() => {
-  chrome.runtime.openOptionsPage();
-});

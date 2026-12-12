@@ -30,6 +30,8 @@ This repository contains two builds of the same extension:
   only mode available in the Chrome build)
 - **Pass-URL mode** — Sends the original URL as a `?url=...` parameter instead
   (Firefox build only)
+- **Toolbar popup** — Quickly enable or disable redirects and see the current
+  instance; open the full settings from there
 - **Enable/disable toggle** — Turn redirects off without uninstalling
 - **No tracking, no remote code** — Settings live in local extension storage
 
@@ -60,9 +62,9 @@ unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/READM
 ## Usage
 
 1. Install the extension
-2. (Optional) Open the options page and choose “Use a listed instance”, or
-   switch to “Use my custom URL” and enter your own instance. Saved custom
-   instances are kept for later
+2. Click the toolbar icon for a quick on/off and to see the current instance, or
+   open full settings to choose a listed instance or use your own custom URL.
+   Saved custom instances are kept for later
 3. Visit any Reddit link — you'll be redirected automatically
 
 ## Repository layout
@@ -75,6 +77,9 @@ unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/READM
 │   ├── instances.js
 │   ├── options.html
 │   ├── options.js
+│   ├── popup.html
+│   ├── popup.js
+│   ├── popup.css
 │   ├── icons/
 │   └── README.md
 ├── chrome/                  # Chrome (Manifest V3) package — upload this to CWS
@@ -83,6 +88,9 @@ unpacked**, and select the `chrome/` folder. See [chrome/README.md](chrome/READM
 │   ├── instances.js
 │   ├── options.html
 │   ├── options.js
+│   ├── popup.html
+│   ├── popup.js
+│   ├── popup.css
 │   ├── icons/
 │   └── README.md
 └── README.md                # this file

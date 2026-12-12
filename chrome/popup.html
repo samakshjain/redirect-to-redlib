@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Redirect Reddit to Redlib</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <main>
+        <header>
+            <img src="icons/icon48.png" alt="">
+            <div class="heading">
+                <h1>Redirect Reddit to Redlib</h1>
+                <div class="status" id="status">Loading…</div>
+            </div>
+        </header>
+
+        <label class="toggle">
+            <input id="enabled" type="checkbox">
+            <span>Enable automatic redirects</span>
+        </label>
+
+        <div class="current">
+            <div class="current-label" id="currentSource">Current instance</div>
+            <div class="current-url" id="currentUrl">Loading…</div>
+            <div class="current-details" id="currentDetails"></div>
+        </div>
+
+        <button type="button" id="openSettings">Open full settings</button>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

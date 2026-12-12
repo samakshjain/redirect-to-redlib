@@ -48,7 +48,8 @@
     },
     
     "browser_action": {
-        "default_title": "Redlib Redirect Options",
+        "default_title": "Redirect Reddit to Redlib",
+        "default_popup": "popup.html",
         "default_icon": {
             "48": "icons/icon48.png"
         }
